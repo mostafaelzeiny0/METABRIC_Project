@@ -1,0 +1,37 @@
+{
+  "study": "brca_metabric",
+  "repository": "https://github.com/cBioPortal/datahub",
+  "source_ref": "86690e1ed9752b1dcd50b5657f5f05eafa4b6b78",
+  "commit_note": "Pinned to latest commit returned for study directory",
+  "downloaded_at_utc": "2026-12-12T11:34:07.651221+00:00",
+  "files": [
+    {
+      "key": "clinical_sample",
+      "filename": "data_clinical_sample.txt",
+      "status": "downloaded",
+      "bytes": 299020,
+      "sha256": "9a2291e065e2a0a5337b4eaeb09836e70b1bc3e1ed17714a013b53515697e6dc"
+    },
+    {
+      "key": "clinical_patient",
+      "filename": "data_clinical_patient.txt",
+      "status": "downloaded",
+      "bytes": 408387,
+      "sha256": "2a6bbadc6e4b2b07c0505559d438da959fc5c9aba55c7194abc394e2d6454995"
+    },
+    {
+      "key": "expression",
+      "filename": "data_mrna_illumina_microarray.txt",
+      "status": "downloaded",
+      "bytes": 689254846,
+      "sha256": "4470069455a4ed38ffed5d12513e468bbf5b9a57d66fa1162e7bd9a64889ab7a"
+    },
+    {
+      "key": "expression_metadata",
+      "filename": "meta_mrna_illumina_microarray.txt",
+      "status": "downloaded",
+      "bytes": 348,
+      "sha256": "1a2a6ad6c31ea345e39d6b9c4dae36e5f8a1578cabbc86c2f0075a7649d1df31"
+    }
+  ]
+}

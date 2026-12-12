@@ -1,0 +1,63 @@
+{
+  "project": "Breast Cancer Molecular Subtype Classification with METABRIC",
+  "source_archive": "METABRIC_Audit_Output.zip",
+  "random_seed": 42,
+  "split_proportions_requested": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "split_counts": {
+    "train": 1228,
+    "validation": 264,
+    "test": 264
+  },
+  "class_counts": {
+    "train": {
+      "Basal": 146,
+      "Her2": 156,
+      "LumA": 490,
+      "LumB": 332,
+      "Normal": 104
+    },
+    "validation": {
+      "Basal": 31,
+      "Her2": 34,
+      "LumA": 105,
+      "LumB": 72,
+      "Normal": 22
+    },
+    "test": {
+      "Basal": 32,
+      "Her2": 34,
+      "LumA": 105,
+      "LumB": 71,
+      "Normal": 22
+    }
+  },
+  "features": {
+    "primary_non_pam50": 20334,
+    "reference_all_genes": 20384
+  },
+  "preprocessing": {
+    "missing_value_strategy": "median",
+    "imputer_fit_partition": "train only",
+    "separate_imputers_per_branch": true,
+    "scaling": "not performed in this notebook; apply inside model pipelines",
+    "feature_selection": "not performed in this notebook; fit within training folds only",
+    "resampling": "not performed"
+  },
+  "patient_grouping_check": {
+    "patient_id_column": "PATIENT_ID",
+    "unique_patients": 1756,
+    "repeated_patients": false
+  },
+  "target_classes": [
+    "Basal",
+    "Her2",
+    "LumA",
+    "LumB",
+    "Normal"
+  ],
+  "test_set_policy": "locked; evaluate once after model selection is complete"
+}

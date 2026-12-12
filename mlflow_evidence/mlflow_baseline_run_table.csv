@@ -1,0 +1,3 @@
+run_id,status,start_time,end_time,params.model,params.strategy,params.n_train_samples,params.n_validation_samples,params.n_features,metrics.accuracy,metrics.balanced_accuracy,metrics.macro_f1,metrics.weighted_f1,tags.model_role,tags.dataset_branch,tags.test_set_used
+f03ff332b821414f8e966d2447eb4288,FINISHED,2026-12-12 13:45:21.910000+00:00,2026-12-12 13:45:31.806000+00:00,DummyClassifier,most_frequent,1228,264,20334,0.3977272727272727,0.2,0.11382113821138211,0.22634885439763489,baseline,primary_non_PAM50,false
+58d3eb7e68ea4a1ba10fc3f38b5f3bd6,FINISHED,2026-12-12 13:45:32.514000+00:00,2026-12-12 13:45:36.814000+00:00,DummyClassifier,stratified,1228,264,20334,0.2803030303030303,0.21075637097458727,0.21070839245036752,0.2783423896530531,baseline,primary_non_PAM50,false

@@ -1,0 +1,45 @@
+{
+  "study": "METABRIC / cBioPortal datahub public/brca_metabric",
+  "source_ref": "86690e1ed9752b1dcd50b5657f5f05eafa4b6b78",
+  "target_field": "CLAUDIN_SUBTYPE",
+  "target_field_level": "patient-level; joined to sample-level records by PATIENT_ID",
+  "sample_id_field": "SAMPLE_ID",
+  "patient_id_field": "PATIENT_ID",
+  "sample_type_field": "SAMPLE_TYPE",
+  "eligible_sample_type": "Primary",
+  "eligible_samples": 1756,
+  "unique_patients": 1756,
+  "reference_gene_count": 20384,
+  "primary_gene_count": 20334,
+  "pam50_signature_size": 50,
+  "pam50_genes_present": 50,
+  "pam50_legacy_symbol_mappings": {
+    "CDCA1": "NUF2",
+    "KNTC2": "NDC80",
+    "ORC6L": "ORC6"
+  },
+  "duplicate_gene_symbols_consolidated": 200,
+  "duplicate_symbol_group_rows": 419,
+  "duplicate_gene_consolidation": "Arithmetic mean of rows sharing Hugo_Symbol; duplicate symbols checked for one Entrez ID.",
+  "missing_expression_values": 12,
+  "infinite_expression_values": 0,
+  "class_distribution": {
+    "LumA": 700,
+    "LumB": 475,
+    "Her2": 224,
+    "Basal": 209,
+    "Normal": 148
+  },
+  "excluded_primary_tumor_labels": {
+    "nan": 529,
+    "claudin-low": 218,
+    "NC": 6
+  },
+  "imputation_or_scaling_performed": false,
+  "notes": [
+    "No labels inferred from ER/PR/HER2.",
+    "Missing expression values retained for training-fold-only imputation.",
+    "PAM50 genes retained in reference matrix and excluded from primary matrix.",
+    "This is prediction of curated labels, not an independent clinical diagnosis."
+  ]
+}

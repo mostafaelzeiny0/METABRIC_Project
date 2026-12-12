@@ -1,0 +1,39 @@
+{
+  "project": "METABRIC_PAM50_Subtype_Classification",
+  "experiment_name": "METABRIC_Baseline_Experiments",
+  "tracking_uri": "sqlite:////content/mlflow_baseline.db",
+  "random_seed": 42,
+  "feature_branch": "primary_non_PAM50",
+  "feature_count": 20334,
+  "train_samples": 1228,
+  "validation_samples": 264,
+  "test_set_loaded_or_used": false,
+  "classes": [
+    "LumA",
+    "LumB",
+    "Her2",
+    "Basal",
+    "Normal"
+  ],
+  "runs": {
+    "most_frequent": {
+      "run_id": "f03ff332b821414f8e966d2447eb4288",
+      "metrics": {
+        "accuracy": 0.3977272727272727,
+        "balanced_accuracy": 0.2,
+        "macro_f1": 0.11382113821138211,
+        "weighted_f1": 0.22634885439763489
+      }
+    },
+    "stratified_random": {
+      "run_id": "58d3eb7e68ea4a1ba10fc3f38b5f3bd6",
+      "metrics": {
+        "accuracy": 0.2803030303030303,
+        "balanced_accuracy": 0.21075637097458727,
+        "macro_f1": 0.21070839245036752,
+        "weighted_f1": 0.2783423896530531
+      }
+    }
+  },
+  "note": "Baseline models only. Validation results are for baseline comparison; the test set remains untouched. No champion/challenger registry aliases are assigned until stronger models are compared."
+}
