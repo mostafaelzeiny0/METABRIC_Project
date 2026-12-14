@@ -4,7 +4,6 @@ Leakage-controlled prediction of five curated PAM50 labels using non-PAM50 gene-
 
 **Course:** Selected Topics in AI, New Giza University  
 **Authors:** Mostafa Elzeiny and Gamal Mohamed  
-**Status:** Completed Phase 2 research project; exploratory and research use only.
 
 ## Project overview
 
