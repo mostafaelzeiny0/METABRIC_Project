@@ -7,7 +7,7 @@ Leakage-controlled prediction of five curated PAM50 labels using non-PAM50 gene-
 
 ## Project overview
 
-This project evaluates whether five curated METABRIC PAM50 subtype labels can be predicted from gene-expression features after removing the mapped PAM50 signature genes. The work compares classical machine-learning models with a research-inspired one-dimensional convolutional neural network (1D-CNN), evaluates frozen classical champion and challenger models on a held-out test partition, and examines the champion with restricted Kernel SHAP explanations.
+This project evaluates whether five curated METABRIC PAM50 subtype labels can be predicted from gene-expression features after removing the mapped PAM50 signature genes. The work compares classical machine-learning models with a research-inspired one-dimensional convolutional neural network (1D-CNN), evaluates frozen classical champion and challenger models on a held-out test partition, and explains both models with two methods: Kernel SHAP and LIME on the champion, and exact Linear SHAP on the challenger.
 
 The task is reproduction of curated molecular labels. It does not establish an independent clinical diagnosis, clinical utility, causal gene effects, or treatment guidance.
 
@@ -30,14 +30,14 @@ The seeded stratified split uses 1,228 training samples, 264 validation samples,
 
 ## Methodology
 
-1. Audit METABRIC expression files and clinical annotations; match sample identifiers and curated PAM50 labels.
+1. Audit METABRIC expression files and clinical annotations; join the patient-level curated PAM50 labels to samples and match sample identifiers to expression profiles.
 2. Consolidate duplicate gene symbols, check cohort quality, and create reference and primary feature branches.
 3. Remove the mapped PAM50 genes from the primary branch and split the cohort before fitting preprocessing.
 4. Compare majority-class and stratified-random baselines.
 5. Evaluate Elastic-Net Logistic Regression, Linear SVM, RBF SVM, Random Forest, and XGBoost using validation data. Candidate selection uses macro-F1.
 6. Evaluate a research-inspired 1D-CNN separately on the training and validation partitions.
 7. Freeze the validation champion and challenger, then evaluate them once on the held-out test partition.
-8. Apply restricted Kernel SHAP to four held-out cases for the frozen RBF SVM champion.
+8. Explain the frozen champion on 29 class-stratified held-out cases with Kernel SHAP and LIME over all 500 selected genes, using a pairwise SVM margin as the explained output. Explain the challenger exactly with Linear SHAP over all 20,334 genes. Assess SHAP–LIME agreement, stability and deletion fidelity, and test how strongly explanatory genes correlate with the excluded PAM50 genes (Notebook 07). Notebook 06, a preliminary restricted-subset SHAP analysis, is retained as a superseded record.
 
 The classical model comparison notebook is the resumable Notebook 04. It restores candidate results already recorded in the project’s Google Drive outputs and trains only candidates whose predictions and metrics are missing. The research-inspired CNN notebook is named `04b_METABRIC_Research_Inspired_1D_CNN.ipynb` in this repository.
 
@@ -60,20 +60,35 @@ The research-inspired 1D-CNN achieved a best validation macro-F1 of approximatel
 
 ### Explainability
 
-Kernel SHAP was applied to four held-out cases using a restricted panel of 20 genes from the champion model’s 500 selected features, with the remaining selected inputs held at their training-partition medians. The reported SHAP additivity reconstruction error was zero. The Spearman correlation between two training-background gene-importance rankings was 0.6962, indicating background sensitivity. These attributions describe model behavior and are not evidence of causal or clinical biomarkers.
+Notebook 07 explains the champion on 29 class-stratified test cases with Kernel SHAP and LIME, applied to the same output (the pairwise SVM margin between the predicted class and a competitor) over all 500 selected genes. The challenger is explained exactly with Linear SHAP over all 20,334 genes.
+
+| Check | Result |
+|---|---|
+| SHAP–LIME agreement, per case | Spearman 0.76; 89% sign agreement on SHAP's top-20 genes |
+| SHAP–LIME agreement, global | rank correlation 0.87; 16 of the top-20 genes shared |
+| Deletion fidelity (reset top-10 genes to training median) | median 46% (SHAP) / 44% (LIME) of the margin removed, vs 1.7% for random genes |
+| Decision flips (reset top-20 genes) | 38% of cases (both methods) vs 1.6% for random genes |
+| SHAP stability, top-20 overlap | 0.78 across seeds; 0.64 across backgrounds |
+| LIME fit and stability | mean local R² 0.91; top-10 overlap across seeds 0.85 |
+| Champion vs challenger | 20 of the top-50 genes shared |
+
+The leading genes mark cell lineage and tissue compartment: basal/myoepithelial (COL17A1, SYNM), luminal/ER-associated (SUSD3, ANXA9, KRT7), HER2-amplicon (PGAP3) and stromal/endothelial (CLDN5, MFAP4). Many are strong proxies of the excluded PAM50 genes; for example, PGAP3 correlates with ERBB2 at r = 0.87. Excluding the signature genes therefore does not remove the programmes they measure.
+
+Notebook 06, the preliminary analysis, varied only 20 genes and held the other 480 at their medians. Notebook 07 shows that this restricted function agrees with the champion on only 40.5% of test cases, and that the default `l1_reg` setting forced half of its attributions to zero. Notebook 06 is kept unchanged as a record. These attributions describe model behaviour and are not evidence of causal or clinical biomarkers.
 
 ## Repository contents
 
-- `notebooks/` contains the seven project notebooks in workflow order. Saved notebook outputs are preserved.
+- `notebooks/` contains the eight project notebooks in workflow order. Saved notebook outputs are preserved. Notebook 07 (`07_METABRIC_SHAP_LIME_Explainability.ipynb`) is the main explainability analysis; Notebook 06 is the superseded preliminary version.
 - `results/data_audit/` contains the audit summary, data manifest, and PAM50 mapping.
 - `results/preprocessing/` contains the train/validation/test split and preprocessing manifest.
 - `results/baseline/` contains baseline summaries, per-class reports, and confusion matrices.
-- `results/main_models/`, `results/final_evaluation/`, and `results/explainability/` are retained as navigation sections. Those results are preserved in the corresponding notebook outputs, MLflow export, screenshots, and paper rather than as separate output bundles.
+- `results/explainability/` contains Notebook 07's outputs: per-case agreement, stability, deletion-fidelity and cross-model tables, global and class-specific gene rankings, the PAM50-proxy review, figures, and `explainability_summary.json`.
+- `results/main_models/` and `results/final_evaluation/` are retained as navigation sections. Those results are preserved in the corresponding notebook outputs, MLflow export, screenshots, and paper rather than as separate output bundles.
 - `mlflow_evidence/screenshots/` contains the seven experiment and model-registry screenshots.
 - `mlflow_evidence/METABRIC_All_MLflow_Runs.csv` preserves the supplied full export snapshot. It contains 32 unique runs: 27 `FINISHED`, 4 `RUNNING`, and 1 `FAILED` at export time.
 - `mlflow_evidence/METABRIC_All_MLflow_Runs_Finished.csv` is a filtered view containing the 27 rows whose status is `FINISHED`; the original export is retained unchanged.
 - `mlflow_evidence/mlflow_baseline_run_table.csv` contains the two baseline runs once.
-- `paper/METABRIC_Final_Research_Paper_Final.pdf` is the final research paper.
+- `paper/METABRIC_Final_Research_Paper.pdf` is the final research paper; `paper/METABRIC_Final_Research_Paper.docx` is its editable source.
 
 Raw expression matrices, preprocessing archives, SQLite tracking databases, and fitted model files are omitted. They are large or reproducible intermediate artifacts; obtain the dataset from its source and follow the notebooks instead.
 
@@ -83,7 +98,7 @@ The notebooks were authored for Google Colab and Google Drive. To reproduce the 
 
 1. Obtain the METABRIC study files from the linked cBioPortal source and review its current access and data-use conditions.
 2. Open the notebooks in Google Colab and mount Google Drive.
-3. Run notebooks in numeric order: data audit, preprocessing, baseline models, resumable main models, research-inspired 1D-CNN, final test evaluation, and SHAP explainability.
+3. Run notebooks in numeric order: data audit, preprocessing, baseline models, resumable main models, research-inspired 1D-CNN, final test evaluation, and SHAP/LIME explainability (Notebook 07; Notebook 06 is the superseded preliminary version). Notebook 07 takes about 60–70 minutes on a standard Colab CPU and caches its results, so an interrupted run resumes where it stopped.
 4. Keep the generated audit, preprocessing, model, and MLflow outputs in the project folder structure expected by the notebooks. Notebook 04 uses the persistent MLflow database and saved candidate outputs to resume work.
 5. Do not use the held-out test partition for fitting, preprocessing, tuning, or model selection.
 
@@ -95,7 +110,7 @@ The notebooks install or import their Python dependencies in the notebook enviro
 - PAM50 annotations are the prediction target, not an independent clinical ground truth. Excluding mapped signature genes reduces direct circularity but cannot remove all correlated expression signals.
 - Repeated validation comparisons can overfit the validation partition. The test set is one held-out sample of 264 cases, including 22 Normal-like cases.
 - The 1D-CNN is a research-inspired adaptation. The order of gene-expression columns does not imply a meaningful local spatial or genomic neighborhood.
-- SHAP used an approximate KernelExplainer, a 25-sample background, four test cases, and a restricted 20-feature perturbation. Its rankings were sensitive to background choice.
+- Explanations cover 29 test cases and use perturbation methods that assume feature independence, which can create unrealistic combinations of correlated genes. They explain a single pairwise contest rather than the full ten-vote decision, and rankings were sensitive to the background population (top-20 overlap 0.64).
 - The project does not establish prospective validity, clinical utility, causal mechanisms, or diagnostic use.
 
 See the final paper for the full study design, detailed results, references, and discussion of limitations.
