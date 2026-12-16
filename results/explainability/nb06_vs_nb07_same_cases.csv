@@ -1,0 +1,5 @@
+test_row,true,predicted,share_of_total_|SHAP|_in_NB06_panel,NB06_panel_genes_in_full_SHAP_top20
+1,Normal,Normal,0.019817257427237823,0
+2,Basal,Basal,0.04023762909156593,1
+0,LumB,Her2,0.01805996390952598,0
+10,LumA,LumB,0.020792625398112313,0

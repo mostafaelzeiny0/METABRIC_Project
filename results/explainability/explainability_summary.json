@@ -1,0 +1,50 @@
+{
+  "explained_model": "Frozen RBF SVM champion (validation-selected); challenger Elastic-Net LR explained exactly",
+  "explained_output": "pairwise SVM margin: predicted class vs true class (errors) or runner-up (correct)",
+  "test_cases_explained": 29,
+  "features_explained_champion": 500,
+  "features_explained_challenger": 20334,
+  "audit_nb06_restricted_agreement_with_champion": 0.4053030303030303,
+  "audit_nb06_forced_zero_attributions_per_explanation": 10,
+  "shap": {
+    "nsamples": 10000,
+    "background": "4 training tumours per class",
+    "l1_reg": false,
+    "max_additivity_error": 1.887379141862766e-15,
+    "seed_repeat_top20_jaccard_mean": 0.7764951098284433,
+    "background_repeat_top20_jaccard_mean": 0.6369751021924935
+  },
+  "lime": {
+    "num_samples": 5000,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "mean_local_r2": 0.9067022935124716,
+    "min_local_r2": 0.6490650946880641,
+    "seed_top10_jaccard_mean": 0.8483642793987621
+  },
+  "agreement_shap_lime": {
+    "spearman": 0.7571687864682491,
+    "top10_jaccard": 0.42996457061792803,
+    "top20_jaccard": 0.43573928541127327,
+    "sign_agreement_top20_shap": 0.8913793103448276
+  },
+  "deletion_k10_median_fraction_removed": {
+    "LIME": 0.4400537783188385,
+    "MI rank (NB06-style)": 0.016469347953641817,
+    "Random": 0.016594761523990156,
+    "SHAP": 0.45705397153541283
+  },
+  "deletion_k20_flip_rate": {
+    "LIME": 0.3793103448275862,
+    "MI rank (NB06-style)": 0.034482758620689655,
+    "Random": 0.01586206896551724,
+    "SHAP": 0.3793103448275862
+  },
+  "cross_model_top20_jaccard_mean": 0.18638820585935595,
+  "test_used_for_fitting_or_selection": false
+}

@@ -1,0 +1,5 @@
+test_row,true,explained_class_NB06,restricted_score_for_that_class,restricted_prediction,explained_class_is_restricted_prediction
+1,Normal,Normal,1.102829,LumA,False
+2,Basal,Basal,-0.265036,LumB,False
+0,LumB,Her2,1.985269,LumA,False
+10,LumA,LumB,3.241445,LumA,False
