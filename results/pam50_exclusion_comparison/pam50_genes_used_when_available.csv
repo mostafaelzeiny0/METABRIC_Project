@@ -1,0 +1,5 @@
+cohort,model,genes_used,pam50_genes_used
+"5 classes (n=1,756)",RBF SVM,500.0,34.2
+"4 classes (n=1,608)",RBF SVM,500.0,34.4
+"5 classes (n=1,756)",Elastic-Net LR,2153.4,41.8
+"4 classes (n=1,608)",Elastic-Net LR,1525.8,40.2

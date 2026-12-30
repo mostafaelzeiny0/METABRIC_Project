@@ -1,0 +1,119 @@
+{
+  "design": "Frozen Notebook 04 hyperparameters; post-hoc ablation; no tuning or model selection",
+  "cohort_reconciliation": {
+    "expression_profiles": 1980,
+    "six_classes": 1974,
+    "five_classes_ours": 1756,
+    "four_classes": 1608
+  },
+  "project_split_macro_f1": {
+    "5 classes (n=1,756)": {
+      "RBF SVM": {
+        "All genes (PAM50 included)": 0.8032582359988021,
+        "PAM50 genes removed": 0.7981732858400532,
+        "PAM50 genes only": 0.8163117954377215
+      },
+      "Elastic-Net LR": {
+        "All genes (PAM50 included)": 0.8107376031918104,
+        "PAM50 genes removed": 0.7928218285263523,
+        "PAM50 genes only": 0.7978966475944403
+      }
+    },
+    "4 classes (n=1,608)": {
+      "RBF SVM": {
+        "All genes (PAM50 included)": 0.8743816496266297,
+        "PAM50 genes removed": 0.8739778736865612,
+        "PAM50 genes only": 0.872317984760782
+      },
+      "Elastic-Net LR": {
+        "All genes (PAM50 included)": 0.8656435954598534,
+        "PAM50 genes removed": 0.8602333963560145,
+        "PAM50 genes only": 0.8710352903173706
+      }
+    }
+  },
+  "project_split_accuracy": {
+    "5 classes (n=1,756)": {
+      "RBF SVM": {
+        "All genes (PAM50 included)": 0.8106060606060606,
+        "PAM50 genes removed": 0.7992424242424242,
+        "PAM50 genes only": 0.8295454545454546
+      },
+      "Elastic-Net LR": {
+        "All genes (PAM50 included)": 0.8333333333333334,
+        "PAM50 genes removed": 0.8143939393939394,
+        "PAM50 genes only": 0.8068181818181818
+      }
+    },
+    "4 classes (n=1,608)": {
+      "RBF SVM": {
+        "All genes (PAM50 included)": 0.8677685950413223,
+        "PAM50 genes removed": 0.8677685950413223,
+        "PAM50 genes only": 0.8801652892561983
+      },
+      "Elastic-Net LR": {
+        "All genes (PAM50 included)": 0.8677685950413223,
+        "PAM50 genes removed": 0.8636363636363636,
+        "PAM50 genes only": 0.8801652892561983
+      }
+    }
+  },
+  "cv_macro_f1": {
+    "5 classes (n=1,756)": {
+      "RBF SVM": {
+        "All genes (PAM50 included)": 0.7914187681413144,
+        "PAM50 genes removed": 0.7898592623445032,
+        "PAM50 genes only": 0.8025159947688975
+      },
+      "Elastic-Net LR": {
+        "All genes (PAM50 included)": 0.7912583556871463,
+        "PAM50 genes removed": 0.7882163489077343,
+        "PAM50 genes only": 0.8039496266441606
+      }
+    },
+    "4 classes (n=1,608)": {
+      "RBF SVM": {
+        "All genes (PAM50 included)": 0.8562376566121139,
+        "PAM50 genes removed": 0.8417791986727989,
+        "PAM50 genes only": 0.8689978040508703
+      },
+      "Elastic-Net LR": {
+        "All genes (PAM50 included)": 0.852702294269158,
+        "PAM50 genes removed": 0.8494513031383956,
+        "PAM50 genes only": 0.8654610492593359
+      }
+    }
+  },
+  "cv_accuracy": {
+    "5 classes (n=1,756)": {
+      "RBF SVM": {
+        "All genes (PAM50 included)": 0.8103644646924829,
+        "PAM50 genes removed": 0.8086560364464692,
+        "PAM50 genes only": 0.821753986332574
+      },
+      "Elastic-Net LR": {
+        "All genes (PAM50 included)": 0.8137813211845103,
+        "PAM50 genes removed": 0.8115034168564921,
+        "PAM50 genes only": 0.8189066059225513
+      }
+    },
+    "4 classes (n=1,608)": {
+      "RBF SVM": {
+        "All genes (PAM50 included)": 0.8625621890547264,
+        "PAM50 genes removed": 0.8507462686567164,
+        "PAM50 genes only": 0.8774875621890548
+      },
+      "Elastic-Net LR": {
+        "All genes (PAM50 included)": 0.8594527363184079,
+        "PAM50 genes removed": 0.8575870646766169,
+        "PAM50 genes only": 0.875
+      }
+    }
+  },
+  "gundogdu_macro_f1_without_pam50": {
+    "Gündoğdu Random Forest": 0.8450618982691429,
+    "Gündoğdu Elastic-Net LR": 0.8405012645737759,
+    "Gündoğdu MLP": 0.8241147622283667
+  },
+  "gundogdu_commit": "7c4bbb7dfcfc46a574fe64ded7b540290d18f510"
+}

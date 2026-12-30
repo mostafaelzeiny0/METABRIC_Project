@@ -1,0 +1,21 @@
+# Library versions printed by the executed notebooks (Google Colab, Python 3.13).
+# scikit-learn must match: the saved champion and challenger were created with 1.6.1.
+scikit-learn==1.6.1
+numpy==2.4.6
+pandas==2.2.3
+mlflow==3.18.1
+
+# Notebook 04 (XGBoost candidates) and Notebook 04b (1D-CNN)
+xgboost==3.4.1
+tensorflow==2.21.0
+
+# Notebooks 06 and 07 (explainability)
+shap==0.54.1
+lime==0.2.0.1
+
+# Versions not recorded in the notebooks
+scipy
+matplotlib
+seaborn
+joblib
+jupyter
